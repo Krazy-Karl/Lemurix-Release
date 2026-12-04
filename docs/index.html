@@ -41,9 +41,10 @@
         <h1>Lemurix : testez une application de gestion pour petites entreprises</h1>
         <p class="sous-titre">Stock, clients et comptabilité sur votre ordinateur. Elle fonctionne sans internet.</p>
         <div class="boutons">
-          <a class="bouton" href="https://github.com/Krazy-Karl/Lemurix-Release/releases/latest">Télécharger la version de test</a>
+          <a class="bouton" id="telecharger" href="https://github.com/Krazy-Karl/Lemurix-Release/releases/latest">Télécharger la version de test</a>
           <a class="bouton secondaire" href="https://wa.me/261386881708">Écrire sur WhatsApp</a>
         </div>
+        <p class="info-version" id="info-version" hidden></p>
         <p class="ligne-etat"><strong>Version de test</strong> · Windows 10 ou 11 · Test gratuit pour les testeurs</p>
       </div>
       <div class="fenetre">
@@ -108,17 +109,61 @@
       <ol class="etapes">
         <li>
           <h3>Télécharger</h3>
-          <p>Sur la page des versions, choisissez le fichier qui se termine par <code>installateur.exe</code>. Aucun compte nécessaire.</p>
+          <p>Cliquez sur « Télécharger la version de test » en haut de la page : le fichier <code>installateur.exe</code> se télécharge directement. Aucun compte nécessaire. Si votre navigateur ou Windows le bloque, <a href="#si-bloque">suivez ce pas-à-pas</a>.</p>
         </li>
         <li>
           <h3>Installer</h3>
-          <p>Windows peut afficher « Windows a protégé votre ordinateur » : Lemurix n’a pas encore de certificat d’éditeur reconnu (il est payant). Cliquez sur « Informations complémentaires » puis « Exécuter quand même ». Si vous hésitez, écrivez-moi avant.</p>
+          <p>Windows peut afficher « Windows a protégé votre ordinateur » : Lemurix n’a pas encore de certificat d’éditeur reconnu (il est payant). Cliquez sur « Informations complémentaires » puis « Exécuter quand même ». <a href="#si-bloque">Le détail est ici</a>. Si vous hésitez, écrivez-moi avant.</p>
         </li>
         <li>
           <h3>Tester avec des exemples</h3>
           <p>C’est une version de test : la base peut être remise à zéro d’une version à l’autre, n’y mettez pas encore vos vraies données.</p>
         </li>
       </ol>
+    </section>
+
+    <section class="colonne section" id="si-bloque" aria-labelledby="t-bloque">
+      <h2 class="section-titre" id="t-bloque">Windows bloque le téléchargement ou l’installation ?</h2>
+      <p>C’est normal pour un fichier qui n’a pas encore de certificat d’éditeur : les protections de Windows se méfient de ce qu’elles ne connaissent pas. Ouvrez le cas qui correspond à ce que vous voyez. Le texte exact peut varier un peu selon votre navigateur et votre version de Windows.</p>
+      <div class="faq">
+        <details>
+          <summary>Mon navigateur dit que le fichier est dangereux ou peu téléchargé</summary>
+          <ol>
+            <li>Ouvrez la liste des téléchargements de votre navigateur (l’icône en forme de flèche vers le bas, en haut à droite).</li>
+            <li>À côté de <code>Lemurix_…_installateur.exe</code>, cliquez sur les trois points « … » (ou sur la flèche).</li>
+            <li>Choisissez <strong>« Conserver »</strong>.</li>
+            <li>Si le navigateur redemande, cliquez sur <strong>« Afficher plus »</strong> puis <strong>« Conserver quand même »</strong>.</li>
+          </ol>
+          <p>Le fichier arrive alors dans votre dossier <strong>Téléchargements</strong>.</p>
+        </details>
+        <details>
+          <summary>Windows affiche « Windows a protégé votre ordinateur »</summary>
+          <ol>
+            <li>Dans la fenêtre bleue, cliquez sur <strong>« Informations complémentaires »</strong>. Le bouton n’apparaît qu’après ce clic.</li>
+            <li>Cliquez sur <strong>« Exécuter quand même »</strong>.</li>
+            <li>Suivez l’assistant d’installation.</li>
+          </ol>
+          <p>Cet écran n’est pas un jugement sur le fichier : il apparaît pour tout installateur non signé. Pour être sûr d’avoir le bon fichier, <a href="#verifier">vérifiez son empreinte</a>.</p>
+        </details>
+        <details>
+          <summary>Windows 11 refuse de lancer l’installateur et il n’y a pas de bouton « Exécuter quand même »</summary>
+          <p>Il se peut que le « Contrôle intelligent des applications » de Windows 11 soit activé : il bloque les programmes non signés, sans possibilité de passer outre.</p>
+          <p><strong>Écrivez-moi avant de toucher à ce réglage.</strong> Sur beaucoup de versions de Windows, le désactiver est définitif sans réinstaller le système, et c’est une décision de sécurité qui vous appartient.</p>
+        </details>
+        <details>
+          <summary>Mon antivirus a supprimé ou mis le fichier en quarantaine</summary>
+          <p>Ne désactivez pas votre antivirus. Ne restaurez pas le fichier vous-même non plus. Écrivez-moi en me disant le nom de votre antivirus et ce qu’il affiche : je vous dirai quoi faire.</p>
+        </details>
+        <details id="verifier">
+          <summary>Comment vérifier que le fichier est bien le bon</summary>
+          <ol>
+            <li>Ouvrez PowerShell dans votre dossier Téléchargements : dans l’Explorateur de fichiers, cliquez dans la barre d’adresse, tapez <code>powershell</code> puis Entrée.</li>
+            <li>Tapez la commande ci-dessous (remplacez le nom par celui de votre fichier, avec Tab pour le compléter) :</li>
+          </ol>
+          <code class="bloc-code">Get-FileHash .\Lemurix_0.1.12_x64_installateur.exe -Algorithm SHA256</code>
+          <p>L’empreinte affichée doit être exactement celle publiée dans <a href="https://github.com/Krazy-Karl/Lemurix-Release#v%C3%A9rifier-que-le-fichier-est-bien-le-bon">le fichier de présentation du dépôt</a>. Si elle diffère, n’installez pas le fichier et prévenez-moi.</p>
+        </details>
+      </div>
     </section>
 
     <section class="colonne section telephone" aria-labelledby="t-tel">
@@ -171,6 +216,34 @@
   </footer>
 
   <script>
+    // Le bouton « Télécharger » pointe d'abord vers la page des versions (secours).
+    // Si GitHub répond, il pointe directement vers l'installateur de la dernière version.
+    (function () {
+      var bouton = document.getElementById("telecharger");
+      var info = document.getElementById("info-version");
+      if (!bouton || !window.fetch) return;
+      var base = "https://github.com/Krazy-Karl/Lemurix-Release/releases/download/";
+      fetch("https://api.github.com/repos/Krazy-Karl/Lemurix-Release/releases/latest", {
+        headers: { "Accept": "application/vnd.github+json" }
+      }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (rel) {
+        var fichier = (rel.assets || []).filter(function (a) {
+          return /installateur\.exe$/i.test(a.name) && a.browser_download_url && a.browser_download_url.indexOf(base) === 0;
+        })[0];
+        if (!fichier) return;
+        bouton.href = fichier.browser_download_url;
+        if (info) {
+          var version = String(rel.tag_name || "").replace(/^v/, "");
+          var taille = Math.round(fichier.size / 1048576);
+          info.textContent = "Version " + version + " · " + taille + " Mo · " + fichier.name + " · ";
+          var lien = document.createElement("a");
+          lien.href = "https://github.com/Krazy-Karl/Lemurix-Release/releases";
+          lien.textContent = "Toutes les versions";
+          info.appendChild(lien);
+          info.hidden = false;
+        }
+      }).catch(function () {});
+    })();
+
     (function () {
       var racine = document.documentElement;
       function modeActif() {

@@ -353,3 +353,16 @@ code {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* ── Aide au téléchargement ──────────────────────────────── */
+.info-version { margin-top: 14px; font-size: 0.9rem; color: var(--muted); }
+.info-version[hidden] { display: none; }
+.faq details ol { margin: 0; padding: 0 0 8px 1.3em; display: grid; gap: 8px; }
+.faq details > code.bloc-code {
+  display: block;
+  overflow-x: auto;
+  white-space: pre;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+.faq details > p + p { margin-top: -6px; }
